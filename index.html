@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="3D films and motion graphics by Ahmed Hassan, built with Blender Python scripts.">
+<title>Ahmed Hassan — 3D Portfolio</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="scene.js" defer></script>
+<script src="app.js" defer></script>
+<script src="effects.js" defer></script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="hero">
+<video id="hero-video" muted loop playsinline preload="metadata" poster="media/astronaut.jpg" aria-hidden="true">
+<source src="media/astronaut-portrait.mp4" type="video/mp4" media="(orientation: portrait)">
+<source src="media/astronaut.mp4" type="video/mp4"></video>
+<canvas id="scene" aria-hidden="true"></canvas>
+<nav aria-label="Sections"><span class="brand">AH<b>/</b>3D</span>
+<a href="#reels">Reels</a><a href="#films">Films</a><a href="#web">Web 3D</a><a href="#cv">CV</a>
+<span class="other"><a href="https://ahshika.github.io/">Software ↗</a><a href="https://ahshika.github.io/games/">Games ↗</a></span></nav>
+<div class="hero-text">
+<p class="kicker">Ahmed Hassan Mostafa</p>
+<h1>I build worlds <em>with code.</em></h1>
+<p>Films, reels and real-time scenes, scripted in Blender Python and Three.js.</p>
+<p class="hint">Move to fly. Click to fire. Hold to boost. Space and Shift work too.</p>
+<p class="hud">Rings <b id="hud-rings">0</b> Drones <b id="hud-hits">0</b></p>
+<p class="actions"><button class="play" type="button" data-video="media/astronaut.mp4" data-title="The astronaut film">Watch the film<span class="sr"> The astronaut film</span></button><button id="motion" class="ghost" type="button" aria-pressed="false">Pause background</button></p>
+</div></header>
+<main>
+<div class="ticker" aria-hidden="true"><div><span>Blender</span><span>Python</span><span>Three.js</span><span>Motion graphics</span><span>Camera animation</span><span>Arabic titles</span><span>FFmpeg</span><span>Blender</span><span>Python</span><span>Three.js</span><span>Motion graphics</span><span>Camera animation</span><span>Arabic titles</span><span>FFmpeg</span></div></div>
+<section id="reels" class="stage-section" aria-labelledby="reels-title">
+<h2 id="reels-title">Reels <small>made for AXYRA, Arabic on screen</small></h2>
+<div class="stage" tabindex="0" role="group" aria-label="Reel carousel. Use the left and right arrow keys.">
+<ul class="ring"><li class="reel" data-title="Isometric Rush" data-text="A miniature isometric cafe where falling paper orders turn into organised digital ones."><video muted loop playsinline preload="none" poster="media/rush.jpg" src="media/rush.mp4" aria-hidden="true"></video><button class="play" type="button" data-video="media/rush.mp4" data-title="Isometric Rush">▶<span class="sr"> Isometric Rush</span></button></li><li class="reel" data-title="Glitch Vault" data-text="Metal keys and locks with glitch effects, explaining why each account needs its own password."><video muted loop playsinline preload="none" poster="media/vault.jpg" src="media/vault.mp4" aria-hidden="true"></video><button class="play" type="button" data-video="media/vault.mp4" data-title="Glitch Vault">▶<span class="sr"> Glitch Vault</span></button></li><li class="reel" data-title="Hologram Table" data-text="A fibre network drawing rises as a hologram, followed by one continuous camera move to the app screen."><video muted loop playsinline preload="none" poster="media/hologram.jpg" src="media/hologram.mp4" aria-hidden="true"></video><button class="play" type="button" data-video="media/hologram.mp4" data-title="Hologram Table">▶<span class="sr"> Hologram Table</span></button></li><li class="reel" data-title="QR City" data-text="A scannable QR code rises into a night city and a tower door opens on a live website."><video muted loop playsinline preload="none" poster="media/qrcity.jpg" src="media/qrcity.mp4" aria-hidden="true"></video><button class="play" type="button" data-video="media/qrcity.mp4" data-title="QR City">▶<span class="sr"> QR City</span></button></li><li class="reel" data-title="Barcode Music Box" data-text="A weighing-scale sticker runs through a brass music box and each part of the barcode lights up with its meaning."><video muted loop playsinline preload="none" poster="media/barcode.jpg" src="media/barcode.mp4" aria-hidden="true"></video><button class="play" type="button" data-video="media/barcode.mp4" data-title="Barcode Music Box">▶<span class="sr"> Barcode Music Box</span></button></li></ul></div>
+<div class="controls"><button id="prev" type="button" aria-label="Previous reel">←</button>
+<div class="caption" aria-live="polite"><h3 id="reel-title">Reels</h3><p id="reel-text"></p></div>
+<button id="next" type="button" aria-label="Next reel">→</button></div></section>
+<section id="films" aria-labelledby="films-title"><h2 id="films-title">Films</h2><article class="film"><div class="screen"><video class="preview" muted loop playsinline preload="none" poster="media/astronaut.jpg" src="media/astronaut.mp4" aria-hidden="true"></video></div><div class="notes"><p class="index">01</p><h3>The Developer&#x27;s Room: astronaut intro</h3><p class="meta">Dec 2026 / Blender, Python, FFmpeg</p><p>A 21-second film: a ship crosses a neon city, an astronaut lands and walks through a door into the software portfolio.</p><button class="play" type="button" data-video="media/astronaut.mp4" data-title="The Developer&#x27;s Room: astronaut intro">Watch with sound<span class="sr"> The Developer&#x27;s Room: astronaut intro</span></button></div></article><article class="film"><div class="screen"><video class="preview" muted loop playsinline preload="none" poster="media/office.jpg" src="media/office.mp4" aria-hidden="true"></video></div><div class="notes"><p class="index">02</p><h3>The developer&#x27;s room at night</h3><p class="meta">Nov 2026 / Blender, Python, FFmpeg</p><p>A 22-second film of a developer&#x27;s workspace, with procedurally built racks, desks and screens.</p><button class="play" type="button" data-video="media/office.mp4" data-title="The developer&#x27;s room at night">Watch (silent film)<span class="sr"> The developer&#x27;s room at night</span></button></div></article></section>
+<section id="web" aria-labelledby="web-title"><h2 id="web-title">Web 3D</h2>
+<div class="portal-stage"><img src="media/gameverse.jpg" alt="A stone portal with glowing rings in a dark chamber">
+<canvas id="portal" role="img" aria-label="Interactive 3D stone portal with a swirling vortex"></canvas>
+<div class="portal-copy"><h3>The Gameverse</h3><p>A real-time portal in Three.js, built from models I scripted in Blender.</p>
+<p class="hint">Drag to turn it. Hold to power it up.</p>
+<a class="play enter" href="https://ahshika.github.io/gamers-room/" rel="noopener noreferrer">Enter the Gameverse ↗</a></div></div></section>
+<section id="cv" aria-labelledby="cv-title"><h2 id="cv-title">CV</h2>
+<div class="cv"><a href="cv/Ahmed-Hassan-3D-CV-EN.pdf">English <span>PDF ↓</span></a>
+<a href="cv/Ahmed-Hassan-3D-CV-AR.pdf" lang="ar" dir="rtl">العربية <span>PDF ↓</span></a></div></section>
+</main>
+<footer><ul><li>Astronaut film: body from Quaternius Universal Base Characters and motion from the Universal Animation Library (CC0 1.0).</li><li>Night room film: character and animations from Mixamo (Adobe); HDRI, plants, lamp and textures from Poly Haven (CC0 1.0).</li><li>Hero scene: Three.js (MIT). The ship is the model from the astronaut film.</li><li>Fonts: Space Grotesk and JetBrains Mono (SIL Open Font License 1.1).</li><li>The scenes are built with Blender Python scripts written together with AI coding agents.</li></ul>
+<p><a href="https://ahshika.github.io" rel="noopener noreferrer">Software portfolio</a>
+<a href="https://ahshika.github.io/games/" rel="noopener noreferrer">Games portfolio</a>
+<a href="https://github.com/Ahshika" rel="noopener noreferrer">GitHub</a></p></footer>
+<dialog id="cinema" aria-labelledby="cinema-title"><div class="bar"><h2 id="cinema-title">Video player</h2>
+<button id="close" type="button">Close ✕</button></div><video id="cinema-video" controls playsinline></video></dialog>
+</body>
+</html>
